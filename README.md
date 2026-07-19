@@ -97,7 +97,10 @@ IITR--ML-Agentic_AI_Training_Report/
 │   └── Vinayak_Mishra_Report.pdf         # Formal training report
 │
 └── README.md                             # This file
+
+For Train.jsonl of Project_3_Resume_JD_DNN is 164 mb, so it is in Drive: - https://drive.google.com/drive/folders/1xzBFCtMkbp4d1hzTp5aihPSiB6QPtGcy
 ```
+
 
 ## 🚀 How to Run Each Project
 
