@@ -1,0 +1,122 @@
+
+---
+
+## 📁 Project_2_Multi_Agent_Analytics/README.md
+
+```markdown
+# Project 2: Multi-Agent Analytics Assistant
+
+**Name:** Vinayak Mishra  
+**Date:** 2026-07-19  
+**Course:** B.Tech CSE  
+**Training:** Machine Learning & Agentic AI (IIT Roorkee)
+
+---
+
+## 📌 Project Overview
+
+This project builds a **Multi-Agent Analytics Assistant** using:
+- **CrewAI** – Multi-agent framework
+- **Ollama** – Local LLM
+- **Streamlit** – Web UI
+- **Function Tools** – Local Python functions
+- **MCP Server** – Model Context Protocol tools
+
+### System Architecture
+User Query → Streamlit UI → Supervisor Agent
+↓
+┌───────────┴───────────┐
+↓ ↓
+Data Analyst Agent Data Scientist Agent
+↓ ↓
+Function Tools MCP Server Tools
+↓ ↓
+└───────────────────────┘
+↓
+Final Structured Answer
+
+---
+
+## 📂 Files
+
+| File/Directory | Description |
+|----------------|-------------|
+| `app.py` | Main Streamlit application |
+| `config/agents.yaml` | Agent configurations |
+| `config/tasks.yaml` | Task configurations |
+| `requirements.txt` | Python dependencies |
+| `README.md` | This file |
+
+---
+
+## 🚀 How to Run
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+
+
+🤖 Agents
+Agent	Role	Responsibilities
+Supervisor	AI Manager	Understand intent, delegate tasks, combine responses
+Data Analyst	Senior Analyst	Profile datasets, suggest KPIs, generate dashboards
+Data Scientist	Senior Scientist	Recommend ML types, feature engineering, evaluate models
+🔧 Function Tools (12+ Implemented)
+Supervisor Tools
+classify_user_request – Classify user intent
+
+create_agent_work_plan – Generate step-by-step plan
+
+summarize_chat_history – Compress conversation
+
+Data Analyst Tools
+profile_dataframe – Profile CSV/DataFrame
+
+suggest_kpi_metrics – Suggest KPIs
+
+generate_dashboard_layout – Dashboard structure
+
+Data Scientist Tools
+recommend_ml_problem_type – ML classification
+
+suggest_feature_engineering – Feature ideas
+
+recommend_evaluation_metrics – Metrics suggestions
+
+🛠️ MCP Server Tools (6+ Implemented)
+Tool	Purpose
+mcp_profile_csv	Profile CSV file
+mcp_run_duckdb_query	Safe SQL queries
+mcp_validate_sql	Validate SQL safety
+mcp_detect_data_quality	Data quality checks
+mcp_generate_kpi_catalog	KPI suggestions
+mcp_recommend_ml_use_cases	ML use cases
+📊 Sample Interaction
+User: "Analyze the events_sample.csv file. Suggest KPIs, find data quality issues, and recommend ML use cases."
+
+Supervisor Delegation:
+
+Delegate profiling to Data Analyst
+
+Data Analyst calls mcp_profile_csv
+
+Delegate KPI suggestion to Data Analyst
+
+Data Analyst calls mcp_generate_kpi_catalog
+
+Delegate ML use cases to Data Scientist
+
+Data Scientist calls mcp_recommend_ml_use_cases
+
+Supervisor combines all outputs
+
+🔍 Key Learnings
+Multi-Agent Systems: Hierarchical delegation improves complex task handling.
+
+Function Tools: Agents can use tools for specific tasks.
+
+MCP Server: Reusable tools via Model Context Protocol.
+
+Local LLMs: Ollama enables offline AI applications.
+
+Safety Guardrails: SQL validation and file access restrictions.

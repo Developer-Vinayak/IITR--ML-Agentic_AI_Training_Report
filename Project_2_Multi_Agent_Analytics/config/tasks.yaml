@@ -1,0 +1,66 @@
+supervisor_task:
+
+  description: >
+    Analyze the user's request carefully.
+
+    Decide whether it should be handled by the
+    Data Scientist Agent,
+    the Data Analyst Agent,
+    or both.
+
+    User Request:
+
+    {user_prompt}
+
+  expected_output: >
+    A clear execution plan explaining
+    which specialist agent(s)
+    should handle the request.
+
+
+data_scientist_task:
+
+  description: >
+    Solve the user's problem using
+    Machine Learning,
+    Artificial Intelligence,
+    Python,
+    Statistics,
+    SQL
+    and Data Science concepts.
+
+    User Request:
+
+    {user_prompt}
+
+  expected_output: >
+    A detailed explanation,
+    practical solution,
+    code examples where required,
+    and best practices.
+
+
+data_analyst_task:
+
+  description: >
+    Analyze the user's request
+    from a Data Analyst perspective.
+
+    Perform business analysis,
+    exploratory data analysis,
+    reporting,
+    visualization,
+    dashboard recommendations
+    and insights.
+
+    User Request:
+
+    {user_prompt}
+
+  expected_output: >
+    A structured business report
+    with analysis,
+    recommendations,
+    tables,
+    charts (if needed),
+    and conclusions.

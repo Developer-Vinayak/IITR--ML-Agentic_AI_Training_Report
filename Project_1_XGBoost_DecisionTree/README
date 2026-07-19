@@ -1,0 +1,64 @@
+# Project 1: XGBoost and Decision Tree
+
+**Name:** Vinayak Mishra  
+**Date:** 2026-07-19  
+**Course:** B.Tech CSE  
+**Training:** Machine Learning & Agentic AI (IIT Roorkee)
+
+---
+
+## 📌 Project Overview
+
+This project implements **Decision Tree** and **XGBoost** models for two tasks:
+1. **Regression**: Predict movie `Collection` (box office revenue).
+2. **Classification**: Predict `Start_Tech_Oscar` (whether a movie wins an Oscar).
+
+The project covers:
+- EDA (Exploratory Data Analysis)
+- Data Preprocessing
+- Unpruned Decision Trees
+- Pre-Pruning and Post-Pruning
+- Cross-Validation and GridSearchCV
+- XGBoost Comparison
+- Feature Importance Analysis
+
+---
+
+## 📂 Files
+
+| File | Description |
+|------|-------------|
+| `Movie_regression.csv` | Movie dataset with `Collection` as target |
+| `Movie_classification.csv` | Movie dataset with `Start_Tech_Oscar` as target |
+| `Assignment_18_Vinayak_Mishra.ipynb` | Complete Jupyter Notebook with code and analysis |
+| `README.md` | This file |
+
+---
+
+## 🚀 How to Run
+
+### 1. Install Dependencies
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn xgboost
+
+📊 Key Results
+Regression Model Comparison
+Model	R²	RMSE	Depth	Leaves
+Unpruned DT	1.0000	0.00	20	379
+Post-Pruned DT	0.8787	5981.87	8	31
+XGBoost	0.8957	5547.49	-	-
+Classification Model Comparison
+Model	Accuracy	Precision	Recall	F1
+Unpruned DT	52.94%	57.00%	55.00%	56.00%
+Post-Pruned DT	60.78%	63.33%	67.86%	65.52%
+XGBoost	56.86%	60.34%	62.50%	61.40%
+
+
+🔍 Key Learnings
+Overfitting: Unpruned trees performed perfectly on training data but poorly on test data.
+
+Pruning: Pre-pruning and post-pruning (ccp_alpha) reduced overfitting.
+
+Feature Importance: Budget is the most important feature for both tasks.
+
+XGBoost: Outperforms single Decision Trees but lacks interpretability.

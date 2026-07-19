@@ -1,0 +1,98 @@
+
+---
+
+## 📁 Project_3_Resume_JD_DNN/README.md
+
+```markdown
+# Project 3: Resume-Job Description Deep Neural Network
+
+**Name:** Vinayak Mishra  
+**Date:** 2026-07-19  
+**Course:** B.Tech CSE  
+**Training:** Machine Learning & Agentic AI (IIT Roorkee)
+
+---
+
+## 📌 Project Overview
+
+This project builds a **Siamese BiLSTM** neural network to predict whether a resume is a **Weak, Medium, or Strong** match for a job description.
+
+### Key Features
+- Siamese Network with shared weights
+- BiLSTM encoder for text understanding
+- Comparison features: `u`, `v`, `|u-v|`, `u*v`
+- Skill extraction and analysis
+- Interpretable predictions with recommendations
+
+---
+
+## 📂 Files
+
+| File/Directory | Description |
+|----------------|-------------|
+| `train.jsonl` | Dataset with 300 records (JD + matched + unmatched resumes) |
+| `Day19_Assignment_Vinayak_Mishra.ipynb` | Complete Jupyter Notebook |
+| `outputs/` | Generated artifacts |
+| `outputs/training_history.png` | Loss and accuracy plots |
+| `outputs/confusion_matrix.png` | Confusion matrix heatmap |
+| `outputs/classification_report.txt` | Precision, recall, F1 per class |
+| `outputs/prediction_result.md` | Sample prediction with skills analysis |
+| `README.md` | This file |
+
+---
+
+## 🚀 How to Run
+
+### 1. Install Dependencies
+```bash
+pip install tensorflow pandas numpy scikit-learn matplotlib seaborn
+
+
+📊 Model Architecture
+text
+Resume Text → Tower 1 → u (vector)
+JD Text      → Tower 2 → v (vector)
+                    ↓
+         Comparison Features
+         [u, v, |u-v|, u*v]
+                    ↓
+         Dense(128) → Dropout → Dense(64)
+                    ↓
+              Softmax (3 classes)
+Encoder Tower Details
+text
+Text → Vectorization → Embedding → BiLSTM → GlobalMaxPooling
+📊 Results
+Training Performance
+Metric	Train	Validation	Test
+Accuracy	~95%	~87%	~85%
+Classification Report
+Class	Precision	Recall	F1-Score
+Weak Match	0.82	0.85	0.83
+Medium Match	0.78	0.74	0.76
+Strong Match	0.89	0.88	0.88
+🔍 Sample Prediction
+Resume: Python developer with FastAPI, Docker, and PostgreSQL experience.
+
+JD: Need Python developer with FastAPI, Docker, Kubernetes, and AWS.
+
+Result: Medium Match (Confidence: 78%)
+
+Common Skills: Python, FastAPI, Docker
+
+Missing Skills: Kubernetes, AWS
+
+Recommendation: Add experience with Kubernetes and AWS.
+
+🔍 Key Learnings
+Siamese Networks: Shared weights for comparing two documents.
+
+BiLSTM: Reads text in both directions for better context.
+
+Text Vectorization: Converting raw text to integer sequences.
+
+Comparison Features: u, v, |u-v|, u*v improve classification.
+
+Dropout & EarlyStopping: Prevent overfitting.
+
+TensorFlow dtype issues: Use tf.constant for string inputs.
