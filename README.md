@@ -201,9 +201,9 @@ jupyter notebook Day19_Assignment_Vinayak_Mishra.ipynb
 ## 📧 Contact
 
 **Name:** Vinayak Mishra  
-**Email:** [Your Email]  
+**Email:** vinayakmishract.2022@gmail.com  
 **GitHub:** [https://github.com/Developer-Vinayak](https://github.com/Developer-Vinayak)  
-**LinkedIn:** [Your LinkedIn URL]
+**LinkedIn:** https://www.linkedin.com/in/i-vi-nayak/
 
 ## 🙏 Acknowledgments
 
